@@ -148,7 +148,7 @@
 
     // 2. External local MP3 file (PWA ./audio/<key>.mp3)
     if (DATA.audioMap && DATA.audioMap[clean]) {
-      return `./audio/${DATA.audioMap[clean]}.mp3`;
+      return `./audio/${DATA.audioMap[clean]}.mp3?v=2`;
     }
     return null;
   }
@@ -189,7 +189,7 @@
       const zhVoices = allVoices.filter(v => /^zh[-_]?(CN|Hans|SG|HK|TW)?/i.test(v.lang));
       const cnVoices = zhVoices.filter(v => /^zh[-_]?(CN|Hans)/i.test(v.lang)) ;
       const pool = cnVoices.length ? cnVoices : zhVoices;
-      const maleV = pool.find(v => /Yunxi|Yunjian|Kangkang|Male|Danny|Li-Mu|Yu-shu/i.test(v.name)) || pool[0] || null;
+      const maleV = pool.find(v => /Yunyang|Yunjian|Kangkang|Male|Danny|Li-Mu|Yu-shu|Yunxi/i.test(v.name)) || pool[0] || null;
       const femV = pool.find(v => /Xiaoxiao|Ting-?Ting|Yaoyao|Google\s*普通话|Female|Meijia|Sin-ji/i.test(v.name)) || pool[pool.length - 1] || maleV;
       const rate = store.settings.ttsRate || 1.0;
 
