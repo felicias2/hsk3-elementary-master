@@ -148,7 +148,7 @@
 
     // 2. External local MP3 file (PWA ./audio/<key>.mp3)
     if (DATA.audioMap && DATA.audioMap[clean]) {
-      return `./audio/${DATA.audioMap[clean]}.mp3?v=5`;
+      return `./audio/${DATA.audioMap[clean]}.mp3?v=6`;
     }
     return null;
   }
