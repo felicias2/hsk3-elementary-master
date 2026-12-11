@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hsk3-elementary-v5';
+const CACHE_NAME = 'hsk3-elementary-v6';
 const ASSETS = [
   './',
   './index.html',

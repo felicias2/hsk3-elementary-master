@@ -148,7 +148,7 @@
 
     // 2. External local MP3 file (PWA ./audio/<key>.mp3)
     if (DATA.audioMap && DATA.audioMap[clean]) {
-      return `./audio/${DATA.audioMap[clean]}.mp3?v=3`;
+      return `./audio/${DATA.audioMap[clean]}.mp3?v=4`;
     }
     return null;
   }
@@ -870,13 +870,25 @@
               <div class="fc-answer">
                 <div class="fc-ko">${esc(word.ko)}</div>
                 ${word.ex ? `
-                  <div class="fc-example">
-                    <div class="fc-example-zh">
-                      <span>${esc(word.ex)}</span>
-                      <button class="speak-mini" data-speak="${esc(word.ex)}" title="예문 남·여 재생">${ICONS.speaker} 재생</button>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <div class="fc-example">
+                      <div class="fc-example-zh">
+                        <span><span class="tag tag-muted" style="font-size:10.5px;padding:1px 6px;margin-right:6px;vertical-align:middle;">예문 1</span>${esc(word.ex)}</span>
+                        <button class="speak-mini" data-speak="${esc(word.ex)}" title="예문 1 남·여 재생">${ICONS.speaker} 재생</button>
+                      </div>
+                      <div class="fc-example-py">${esc(word.ex_py)}</div>
+                      <div class="fc-example-ko">${esc(word.ex_ko)}</div>
                     </div>
-                    <div class="fc-example-py">${esc(word.ex_py)}</div>
-                    <div class="fc-example-ko">${esc(word.ex_ko)}</div>
+                    ${word.ex2 ? `
+                      <div class="fc-example">
+                        <div class="fc-example-zh">
+                          <span><span class="tag tag-lv${word.lv}" style="font-size:10.5px;padding:1px 6px;margin-right:6px;vertical-align:middle;">예문 2 · ${word.lv}급</span>${esc(word.ex2)}</span>
+                          <button class="speak-mini" data-speak="${esc(word.ex2)}" title="예문 2 남·여 재생">${ICONS.speaker} 재생</button>
+                        </div>
+                        <div class="fc-example-py">${esc(word.ex2_py)}</div>
+                        <div class="fc-example-ko">${esc(word.ex2_ko)}</div>
+                      </div>
+                    ` : ''}
                   </div>
                 ` : ''}
                 ${charsInWord.length ? `
@@ -1028,13 +1040,25 @@
           <div style="font-size:19px;font-weight:800;margin-bottom:14px;">${esc(w.ko)}</div>
 
           ${w.ex ? `
-            <div class="fc-example" style="margin-bottom:14px;">
-              <div class="fc-example-zh">
-                <span>${esc(w.ex)}</span>
-                <button class="speak-mini" data-speak="${esc(w.ex)}">${ICONS.speaker} 재생</button>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+              <div class="fc-example">
+                <div class="fc-example-zh">
+                  <span><span class="tag tag-muted" style="font-size:10.5px;padding:1px 6px;margin-right:6px;vertical-align:middle;">예문 1</span>${esc(w.ex)}</span>
+                  <button class="speak-mini" data-speak="${esc(w.ex)}">${ICONS.speaker} 재생</button>
+                </div>
+                <div class="fc-example-py">${esc(w.ex_py)}</div>
+                <div class="fc-example-ko">${esc(w.ex_ko)}</div>
               </div>
-              <div class="fc-example-py">${esc(w.ex_py)}</div>
-              <div class="fc-example-ko">${esc(w.ex_ko)}</div>
+              ${w.ex2 ? `
+                <div class="fc-example">
+                  <div class="fc-example-zh">
+                    <span><span class="tag tag-lv${w.lv}" style="font-size:10.5px;padding:1px 6px;margin-right:6px;vertical-align:middle;">예문 2 · ${w.lv}급</span>${esc(w.ex2)}</span>
+                    <button class="speak-mini" data-speak="${esc(w.ex2)}">${ICONS.speaker} 재생</button>
+                  </div>
+                  <div class="fc-example-py">${esc(w.ex2_py)}</div>
+                  <div class="fc-example-ko">${esc(w.ex2_ko)}</div>
+                </div>
+              ` : ''}
             </div>
           ` : ''}
 
@@ -1566,6 +1590,15 @@
             </div>
             <div class="zh" style="font-size:15px;">${esc(w.ex)}</div>
             <div style="font-size:13px;color:var(--text-secondary);margin-top:2px;">${esc(w.ex_ko)}</div>
+            ${w.ex2 ? `
+              <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <div class="zh" style="font-size:15px;"><span class="tag tag-lv${w.lv}" style="font-size:10px;padding:1px 5px;margin-right:5px;vertical-align:middle;">예문 2</span>${esc(w.ex2)}</div>
+                  <div style="font-size:13px;color:var(--text-secondary);margin-top:2px;">${esc(w.ex2_ko)}</div>
+                </div>
+                <button class="speak-mini" data-speak="${esc(w.ex2)}">${ICONS.speaker} 재생</button>
+              </div>
+            ` : ''}
             <button class="btn btn-primary" style="width:100%;margin-top:12px;" id="btn-quiz-next">
               ${ui.quizIdx + 1 < ui.quizQuestions.length ? '다음 문제 →' : '결과 보기'}
             </button>
