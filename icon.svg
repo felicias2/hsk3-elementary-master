@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#B83527"/>
+  <rect x="34" y="34" width="444" height="444" rx="84" fill="none" stroke="#F7EFE4" stroke-width="10" stroke-opacity="0.35"/>
+  <text x="256" y="302" text-anchor="middle" font-family="'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', serif" font-size="252" font-weight="700" fill="#FAF8F4">汉</text>
+  <text x="256" y="422" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" letter-spacing="6" fill="#F7D9B4">HSK 3.0</text>
+</svg>

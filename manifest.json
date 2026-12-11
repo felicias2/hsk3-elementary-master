@@ -1,0 +1,18 @@
+{
+  "name": "HSK 3.0 초급 마스터 (1·2·3급)",
+  "short_name": "HSK 3.0 초급",
+  "description": "2026 신버전 HSK 3.0 초급 1~3급 1,000단어 · 655한자 · 250쓰기 획순 · 문법 · 실전 퀴즈 올인원 마스터 웹앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#B83527",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
